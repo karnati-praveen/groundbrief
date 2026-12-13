@@ -1,7 +1,7 @@
 # Streamlit settings for the demo app (streamlit run app.py).
 [theme]
 base = "light"
-primaryColor = "#6a4ce2"        # violet, matches the header gradient
+primaryColor = "#1757ac"        # deep blue, the brand accent in the header
 
 [browser]
 gatherUsageStats = false        # do not send usage statistics to Streamlit

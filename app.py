@@ -48,10 +48,10 @@ from scout.schemas import ScoutRequest
 THEMES = {
     "light": {"blue": "#257de0", "orange": "#f47230", "aqua": "#00b894", "violet": "#6a4ce2", "yellow": "#f2a600",
               "ink": "#191919", "ink2": "#666666", "grid": "#e7e7e7", "axis": "#c2c2c2",
-              "card": "#ffffff", "border": "rgba(11,11,11,0.10)"},
+              "card": "#ffffff", "border": "rgba(11,11,11,0.10)", "brand": "#1757ac"},
     "dark": {"blue": "#338ced", "orange": "#e76624", "aqua": "#00a888", "violet": "#9887ef", "yellow": "#d28e05",
              "ink": "#efefef", "ink2": "#9c9c9c", "grid": "#303030", "axis": "#474747",
-             "card": "#191919", "border": "rgba(255,255,255,0.10)"},
+             "card": "#191919", "border": "rgba(255,255,255,0.10)", "brand": "#5c9ded"},
 }
 # Status colours (never reused for data) always come with an icon and a label.
 OUTLOOK_STYLE = {"Favourable": ("#0aac23", "#ffffff", "▲"), "Competitive": ("#fbb315", "#0b0b0b", "◆"),
@@ -79,9 +79,16 @@ def current_theme() -> dict[str, str]:
 
 def css(t: dict[str, str]) -> str:
     return f"""<style>
-    .hero {{background: linear-gradient(120deg, #6a4ce2 0%, #257de0 55%, #00b894 100%); color: #fff;
-             padding: 1.4rem 1.6rem; border-radius: 16px; margin-bottom: 1rem;}}
-    .hero h1 {{color: #fff; margin: 0; font-size: 2rem;}} .hero p {{margin: .3rem 0 0; opacity: .92;}}
+    .masthead {{display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .8rem 2rem;
+                position: relative; padding-bottom: 1.1rem; margin-bottom: 1.5rem; border-bottom: 1px solid {t['border']};}}
+    .masthead::after {{content: ""; position: absolute; left: 0; bottom: -2px; width: 4.5rem; height: 3px;
+                background: {t['brand']};}}
+    .masthead .eyebrow {{color: {t['brand']}; font-size: .74rem; font-weight: 700; letter-spacing: .16em;
+                text-transform: uppercase;}}
+    .masthead .wordmark {{font-family: "Source Serif", Georgia, serif; color: {t['ink']}; font-size: 2.9rem;
+                font-weight: 600; line-height: 1.05; letter-spacing: -.02em; margin: .3rem 0 .45rem;}}
+    .masthead .lede {{color: {t['ink2']}; font-size: 1.05rem; margin: 0;}}
+    .masthead .meta {{color: {t['ink2']}; font-size: .8rem; line-height: 1.7; text-align: right;}}
     .card {{background: {t['card']}; border: 1px solid {t['border']}; border-radius: 14px; padding: 1rem 1.1rem;
             margin-bottom: .8rem;}}
     .tile {{background: {t['card']}; border: 1px solid {t['border']}; border-top: 5px solid var(--accent);
@@ -460,8 +467,10 @@ def agent_view() -> None:
 def main() -> None:
     st.set_page_config(page_title="Groundbrief", page_icon="🧭", layout="wide")
     st.markdown(css(current_theme()), unsafe_allow_html=True)
-    st.markdown('<div class="hero"><h1>🧭 Groundbrief</h1><p>Talent-market scout agent. Live job postings → computed market '
-                'figures → a hiring brief. LangGraph agent · Adzuna Jobs API · every number computed in Python.</p></div>',
+    st.markdown('<div class="masthead"><div><div class="eyebrow">Talent-market scout agent</div>'
+                '<div class="wordmark" role="heading" aria-level="1">Groundbrief</div>'
+                '<p class="lede">Live job postings → computed market figures → a hiring brief.</p></div>'
+                '<div class="meta">LangGraph agent · Adzuna Jobs API<br>Every number computed in Python</div></div>',
                 unsafe_allow_html=True)
 
     with st.sidebar:
