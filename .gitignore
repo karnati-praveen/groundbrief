@@ -15,6 +15,10 @@ outputs/
 # Assessment brief: not part of the repo
 *.pdf
 
+# Demo video notes and files: kept outside the repo, ignored if copied in
+VIDEO_PROMPT.md
+groundbrief-video/
+
 # Python
 __pycache__/
 *.py[cod]
