@@ -289,6 +289,8 @@ calls at all; the LLM is still called). `.cache/` is git-ignored.
 | Extra: second human-in-the-loop pause (plan review) | `graph.route_after_plan`, `nodes.ScoutNodes.review_plan`, `planning.apply_plan_review` |
 | Extra: LangGraph `Store` long-term memory | `scout/memory.py` (`PreferenceStore`), `nodes.ScoutNodes._apply_preferences`; `tests/test_memory.py`, `tests/test_cli.py` |
 | Extra: self-consistency vote and claim check | `nodes.ScoutNodes.brief`, `_draw_judgements`, `_check_claims`; `brief.majority_outlook` |
+| Extra: minimal web UI that handles the pauses | `app.py` (Streamlit); `tests/test_app.py` (pause, answers, resume to a brief) |
+| Extra: deployed app | Not deployed, on purpose: see the last point under Known limitations |
 
 </details>
 
@@ -354,6 +356,7 @@ use a scripted LLM and a fake Adzuna API, and write only to temporary folders, n
 - **Saved defaults are per machine.** The `Store` is saved to `.cache/memory/preferences.json` for one local user; only currency and pay period are remembered.
 - **The web app is a local demo.** One user, no login, and a paused run lives in that browser tab's session: refreshing the page starts over. The CLI remains the main interface.
 - **19 countries.** Adzuna covers 19 countries; other locations cannot be searched.
+- **Not deployed, on purpose.** A run with both pauses lasts several minutes on one Streamlit connection, and the Adzuna call counter has to persist between runs. Serverless hosts such as Vercel close a connection at the function time limit (5 minutes by default) and keep no files between requests, and a public link would let anyone spend the Adzuna and LLM keys. Run it locally (Quick start); `samples/` holds two finished runs.
 
 ## 📁 Project structure
 
