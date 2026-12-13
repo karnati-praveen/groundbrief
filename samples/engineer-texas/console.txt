@@ -1,0 +1,47 @@
+$ python -m scout --role Engineer --location Texas --cache-only --review-plan
+Adzuna usage so far: 8 of 25 used in total, 17 left. This run is cache-only: it makes no API calls.
+[done] intake
+
+The request is ambiguous:
+  - The role 'Engineer' is a generic title that covers several different disciplines.
+  - The role "Engineer" is a generic title that spans many unrelated disciplines (software, mechanical, civil, electrical, chemical, etc.), so job postings cannot be filtered meaningfully.
+  - The location "Texas" is acceptable, but combined with an unspecified discipline the search scope is still too broad to plan.
+
+Q1. Which engineering discipline do you want? (e.g. software, mechanical, civil, electrical, chemical)
+> Software engineering
+
+Q2. Any specific specialization or title variant? (e.g. backend engineer, HVAC design engineer, structural engineer)
+> No specific specialisation: general software engineering
+[done] clarify
+[done] plan
+
+Search plan, before any Adzuna call:
+  Titles:   Software Engineer; Software Developer; Software Development Engineer; Applications Developer   (up to one Adzuna call each; 4 per run)
+  Location: Texas [us]
+  Dates:    last 30 days
+Press Enter to keep a value, or type a new one.
+Titles, separated by ';' [Software Engineer; Software Developer; Software Development Engineer; Applications Developer]
+> Software Engineer; Software Developer; Full Stack Developer
+Location ('-' for the whole country) [Texas]
+> 
+Only postings from the last N days [30]
+> 
+[done] review_plan
+[adzuna] cache hit, no call used | us | 'Software Engineer' | Texas | 30d | page 1
+[adzuna] cache hit, no call used | us | 'Software Developer' | Texas | 30d | page 1
+[adzuna] cache hit, no call used | us | 'Full Stack Developer' | Texas | 30d | page 1
+[done] fetch
+[done] extract_skills
+[done] extract_skills
+[done] extract_skills
+[done] extract_skills
+[done] extract_skills
+[done] extract_skills
+[done] analyse
+[done] brief
+
+Summary: Software Engineer in Texas is an active hiring market: 1,264 to 1,641 open postings in the last 30 days, spread across a broad employer base rather than a handful of dominant advertisers. Pay is strong where it is visible — median USD 155,200 per year — but only 27% of postings disclose it, and most say nothing about work mode, so salary transparency and a clear remote/hybrid stance are cheap ways to stand out. Expect real competition for the Java and front-end profiles that dominate the skill demand.
+Hiring outlook: Competitive (3 of 3 model runs agreed) - Demand spans 1,264 to 1,641 open postings and the analysed ads come from 79 different employers, so the same Java and React profiles are being pursued by multiple hirers at once — plan to compete on pay and turnaround.
+
+Brief saved to outputs\software-engineer-texas-20261213-165205\brief.md and outputs\software-engineer-texas-20261213-165205\brief.json
+Adzuna this run: 0 API call(s), 3 page(s) from cache. Total: 8 of 25 used in total, 17 left.

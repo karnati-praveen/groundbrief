@@ -1,0 +1,14 @@
+# Streamlit settings for the demo app (streamlit run app.py).
+[theme]
+base = "light"
+primaryColor = "#6a4ce2"        # violet, matches the header gradient
+
+[browser]
+gatherUsageStats = false        # do not send usage statistics to Streamlit
+
+[server]
+headless = true                 # print the local URL instead of opening a browser tab
+address = "localhost"           # only this computer can open the app (not the local network)
+
+[client]
+toolbarMode = "viewer"          # hide developer menu items such as "Deploy"

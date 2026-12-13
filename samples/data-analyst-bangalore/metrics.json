@@ -1,0 +1,223 @@
+{
+  "as_of": "2026-12-13",
+  "batches": 1,
+  "demand": {
+    "total_postings": 73,
+    "within_7_days": 26,
+    "within_14_days": 58,
+    "within_30_days": 73,
+    "undated": 0,
+    "median_age_days": 9.0,
+    "distinct_employers": 56,
+    "top_employers": [
+      {
+        "name": "JPMorgan Chase",
+        "postings": 4
+      },
+      {
+        "name": "Johnson & Johnson",
+        "postings": 4
+      },
+      {
+        "name": "ABB",
+        "postings": 3
+      },
+      {
+        "name": "Goldman Sachs",
+        "postings": 3
+      },
+      {
+        "name": "Finastra Technology",
+        "postings": 3
+      },
+      {
+        "name": "BlackRock",
+        "postings": 2
+      },
+      {
+        "name": "Smiths Detection",
+        "postings": 2
+      },
+      {
+        "name": "Euromonitor",
+        "postings": 2
+      },
+      {
+        "name": "Magna International, Inc",
+        "postings": 2
+      },
+      {
+        "name": "Eurofins GSC IT DC",
+        "postings": 2
+      }
+    ],
+    "top5_employer_share": 0.2329,
+    "work_mode": {
+      "remote": 0,
+      "hybrid": 0,
+      "not_stated": 73
+    },
+    "seniority": {
+      "entry": 0,
+      "junior": 0,
+      "senior": 19,
+      "lead": 2,
+      "not_stated": 52
+    },
+    "market_total_min": 63,
+    "market_total_max": 99,
+    "sample_complete": false
+  },
+  "pay": {
+    "currency": "INR",
+    "period": "annual",
+    "postings_total": 73,
+    "postings_with_pay": 4,
+    "share_disclosing": 0.0548,
+    "median": 1525000.0,
+    "p25": 1237500.0,
+    "p75": 1687500.0,
+    "missing": 69,
+    "predicted_excluded": 0,
+    "outliers_excluded": 0,
+    "unconvertible": 0,
+    "period_conversions": {},
+    "currency_converted": 0
+  },
+  "skills": {
+    "top_skills": [
+      {
+        "name": "SQL",
+        "postings": 6,
+        "share": 0.0822
+      },
+      {
+        "name": "Data Modeling",
+        "postings": 3,
+        "share": 0.0411
+      },
+      {
+        "name": "Python",
+        "postings": 3,
+        "share": 0.0411
+      },
+      {
+        "name": "Planview",
+        "postings": 2,
+        "share": 0.0274
+      },
+      {
+        "name": "Power BI",
+        "postings": 2,
+        "share": 0.0274
+      },
+      {
+        "name": "Spark",
+        "postings": 2,
+        "share": 0.0274
+      },
+      {
+        "name": "Account to Report",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "AI/ML",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "AWS",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Azure",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Blockchain",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Client Reporting",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Conversational Analytics",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Data Extraction",
+        "postings": 1,
+        "share": 0.0137
+      },
+      {
+        "name": "Data Governance",
+        "postings": 1,
+        "share": 0.0137
+      }
+    ],
+    "distinct_skills": 71,
+    "postings_with_skills": 29,
+    "llm_extracted_postings": 73,
+    "lexicon_fallback_postings": 0,
+    "ungrounded_dropped": 3
+  },
+  "top_titles": [
+    {
+      "title": "Data Analyst",
+      "postings": 10
+    },
+    {
+      "title": "Senior Data Analyst",
+      "postings": 6
+    },
+    {
+      "title": "Data Management Analyst",
+      "postings": 3
+    },
+    {
+      "title": "Sr. Data Analyst",
+      "postings": 2
+    },
+    {
+      "title": "Analyst, Data Management",
+      "postings": 2
+    },
+    {
+      "title": "Accounting & Reporting Analyst",
+      "postings": 2
+    },
+    {
+      "title": "Analyst Planview Platform Data & Reporting",
+      "postings": 2
+    },
+    {
+      "title": "Senior Analyst/Associate",
+      "postings": 1
+    }
+  ],
+  "searched_title_counts": [
+    {
+      "title": "Data Analyst",
+      "postings": 63
+    },
+    {
+      "title": "Reporting Analyst",
+      "postings": 34
+    },
+    {
+      "title": "Business Data Analyst",
+      "postings": 2
+    },
+    {
+      "title": "Data Analytics Analyst",
+      "postings": 0
+    }
+  ]
+}

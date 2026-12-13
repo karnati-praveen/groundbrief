@@ -1,0 +1,219 @@
+{
+  "as_of": "2026-12-13",
+  "batches": 1,
+  "demand": {
+    "total_postings": 133,
+    "within_7_days": 133,
+    "within_14_days": 133,
+    "within_30_days": 133,
+    "undated": 0,
+    "median_age_days": 1.2,
+    "distinct_employers": 79,
+    "top_employers": [
+      {
+        "name": "Oracle",
+        "postings": 11
+      },
+      {
+        "name": "Pinnacle Technical Resources",
+        "postings": 8
+      },
+      {
+        "name": "Deloitte",
+        "postings": 7
+      },
+      {
+        "name": "DataAnnotation",
+        "postings": 5
+      },
+      {
+        "name": "Revature",
+        "postings": 5
+      },
+      {
+        "name": "Dell, Inc.",
+        "postings": 4
+      },
+      {
+        "name": "Amazon",
+        "postings": 4
+      },
+      {
+        "name": "Apex Systems",
+        "postings": 4
+      },
+      {
+        "name": "Apple",
+        "postings": 3
+      },
+      {
+        "name": "JPMorgan Chase",
+        "postings": 3
+      }
+    ],
+    "top5_employer_share": 0.2707,
+    "work_mode": {
+      "remote": 16,
+      "hybrid": 15,
+      "not_stated": 102
+    },
+    "seniority": {
+      "entry": 5,
+      "junior": 3,
+      "senior": 33,
+      "lead": 20,
+      "not_stated": 72
+    },
+    "market_total_min": 1264,
+    "market_total_max": 1641,
+    "sample_complete": false
+  },
+  "pay": {
+    "currency": "USD",
+    "period": "annual",
+    "postings_total": 133,
+    "postings_with_pay": 36,
+    "share_disclosing": 0.2707,
+    "median": 155200.0,
+    "p25": 129025.0,
+    "p75": 174800.0,
+    "missing": 0,
+    "predicted_excluded": 94,
+    "outliers_excluded": 3,
+    "unconvertible": 0,
+    "period_conversions": {},
+    "currency_converted": 0
+  },
+  "skills": {
+    "top_skills": [
+      {
+        "name": "Java",
+        "postings": 20,
+        "share": 0.1504
+      },
+      {
+        "name": "Angular",
+        "postings": 17,
+        "share": 0.1278
+      },
+      {
+        "name": "React",
+        "postings": 17,
+        "share": 0.1278
+      },
+      {
+        "name": "Python",
+        "postings": 12,
+        "share": 0.0902
+      },
+      {
+        "name": ".NET",
+        "postings": 11,
+        "share": 0.0827
+      },
+      {
+        "name": "AWS",
+        "postings": 11,
+        "share": 0.0827
+      },
+      {
+        "name": "REST APIs",
+        "postings": 9,
+        "share": 0.0677
+      },
+      {
+        "name": "Spring Boot",
+        "postings": 9,
+        "share": 0.0677
+      },
+      {
+        "name": "C#",
+        "postings": 8,
+        "share": 0.0602
+      },
+      {
+        "name": "Node.js",
+        "postings": 8,
+        "share": 0.0602
+      },
+      {
+        "name": "Machine Learning",
+        "postings": 7,
+        "share": 0.0526
+      },
+      {
+        "name": "Generative AI",
+        "postings": 6,
+        "share": 0.0451
+      },
+      {
+        "name": "Azure",
+        "postings": 5,
+        "share": 0.0376
+      },
+      {
+        "name": "DevOps",
+        "postings": 5,
+        "share": 0.0376
+      },
+      {
+        "name": "JavaScript",
+        "postings": 5,
+        "share": 0.0376
+      }
+    ],
+    "distinct_skills": 115,
+    "postings_with_skills": 82,
+    "llm_extracted_postings": 133,
+    "lexicon_fallback_postings": 0,
+    "ungrounded_dropped": 4
+  },
+  "top_titles": [
+    {
+      "title": "Full Stack Developer",
+      "postings": 5
+    },
+    {
+      "title": "Mobile Developer",
+      "postings": 5
+    },
+    {
+      "title": "Entry Level Software Developer",
+      "postings": 5
+    },
+    {
+      "title": "Senior Software Engineer",
+      "postings": 4
+    },
+    {
+      "title": "Java full stack Developer",
+      "postings": 4
+    },
+    {
+      "title": "Senior Full Stack Developer",
+      "postings": 4
+    },
+    {
+      "title": "Software Developer",
+      "postings": 3
+    },
+    {
+      "title": "Full Stack Software Developer",
+      "postings": 3
+    }
+  ],
+  "searched_title_counts": [
+    {
+      "title": "Software Engineer",
+      "postings": 1264
+    },
+    {
+      "title": "Software Developer",
+      "postings": 243
+    },
+    {
+      "title": "Full Stack Developer",
+      "postings": 134
+    }
+  ]
+}

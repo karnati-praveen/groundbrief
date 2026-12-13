@@ -1,0 +1,33 @@
+$ python -m scout --role "Data Analyst" --location Bangalore --cache-only --review-plan
+Adzuna usage so far: 8 of 25 used in total, 17 left. This run is cache-only: it makes no API calls.
+[done] intake
+[done] plan
+
+Search plan, before any Adzuna call:
+  Titles:   Data Analyst; Reporting Analyst; Business Intelligence Analyst; Data Analytics Analyst   (up to one Adzuna call each; 4 per run)
+  Location: Bangalore [in]
+  Dates:    last 30 days
+Press Enter to keep a value, or type a new one.
+Titles, separated by ';' [Data Analyst; Reporting Analyst; Business Intelligence Analyst; Data Analytics Analyst]
+> Data Analyst; Data Analytics Analyst; Business Data Analyst; Reporting Analyst
+Location ('-' for the whole country) [Bangalore]
+> 
+Only postings from the last N days [30]
+> 
+[done] review_plan
+[adzuna] cache hit, no call used | in | 'Data Analyst' | Bangalore | 30d | page 1
+[adzuna] cache hit, no call used | in | 'Data Analytics Analyst' | Bangalore | 30d | page 1
+[adzuna] cache hit, no call used | in | 'Business Data Analyst' | Bangalore | 30d | page 1
+[adzuna] cache hit, no call used | in | 'Reporting Analyst' | Bangalore | 30d | page 1
+[done] fetch
+[done] extract_skills
+[done] extract_skills
+[done] extract_skills
+[done] analyse
+[done] brief
+
+Summary: Bangalore's Data Analyst market is real but fragmented: 63 to 99 open postings in the last 30 days, spread across 56 employers, with no single hirer dominating. Because the top five employers account for only 23% of postings, you will be bidding against a long tail of similar-sized firms for the same people. Advertise under the plain Data Analyst title, state the seniority level in the copy, and be ready to name a number early, since advertised pay is the exception rather than the rule.
+Hiring outlook: Competitive (3 of 3 model runs agreed) - Demand is spread across many employers of similar scale with no dominant hirer, and pay disclosure is rare, so hiring will be decided on speed and offer clarity.
+
+Brief saved to outputs\data-analyst-bangalore-20261213-165643\brief.md and outputs\data-analyst-bangalore-20261213-165643\brief.json
+Adzuna this run: 0 API call(s), 4 page(s) from cache. Total: 8 of 25 used in total, 17 left.

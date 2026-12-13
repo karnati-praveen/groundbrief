@@ -1,0 +1,202 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "summary": "Software Engineer in Texas is an active hiring market: 1,264 to 1,641 open postings in the last 30 days, spread across a broad employer base rather than a handful of dominant advertisers. Pay is strong where it is visible — median USD 155,200 per year — but only 27% of postings disclose it, and most say nothing about work mode, so salary transparency and a clear remote/hybrid stance are cheap ways to stand out. Expect real competition for the Java and front-end profiles that dominate the skill demand.",
+  "insights": [
+    {
+      "id": "demand_volume",
+      "category": "demand",
+      "statement": "Adzuna lists 1,264 to 1,641 open postings for Software Engineer in Texas from the last 30 days (from the largest single-title count to the sum over titles, which can overlap). This brief analyses the newest 133 unique postings, from 79 different employers.",
+      "implication": "Postings are spread thinly across many advertisers, so you are not fighting one dominant hirer for the same applicants — speed of shortlisting matters more than outspending anyone.",
+      "confidence": "High",
+      "posting_count": 133
+    },
+    {
+      "id": "demand_recency",
+      "category": "demand",
+      "statement": "133 of 133 postings (100%) were posted in the last 7 days and 133 (100%) in the last 14 days. Postings were fetched newest first, so this describes the sample, not how fresh the whole market is.",
+      "implication": "The postings reviewed were almost all fresh, suggesting roles move quickly; a slow screening loop risks losing candidates before you reply.",
+      "confidence": "Low",
+      "posting_count": 133
+    },
+    {
+      "id": "top_employers",
+      "category": "employers",
+      "statement": "Top employers by postings: Oracle (11), Pinnacle Technical Resources (8), Deloitte (7), DataAnnotation (5), Revature (5). The top 5 account for 27% of postings.",
+      "implication": "Several advertisers are hiring at volume, including consultancies and staffing firms, so your offer has to be clear about permanence, project and client to stand apart.",
+      "confidence": "High",
+      "posting_count": 133
+    },
+    {
+      "id": "pay_range",
+      "category": "pay",
+      "statement": "Median advertised pay is USD 155,200 per year; the middle 50% runs from USD 129,025 to USD 174,800. Based on 36 postings that disclose pay (27% of all postings).",
+      "implication": "Because most ads hide pay, publishing a range makes your posting the one candidates can actually compare, and anchors expectations near the advertised median.",
+      "confidence": "Medium",
+      "posting_count": 36
+    },
+    {
+      "id": "top_skills",
+      "category": "skills",
+      "statement": "Only 82 of 133 postings name any skill in the snippet Adzuna returns; among those, the most requested are Java in 20 (24%), Angular in 17 (21%), React in 17 (21%), Python in 12 (15%), .NET in 11 (13%), AWS in 11 (13%).",
+      "implication": "Java plus a modern front-end framework is the profile most candidates will present, so decide early whether you screen for that combination or accept adjacent stacks.",
+      "confidence": "High",
+      "posting_count": 82
+    },
+    {
+      "id": "work_mode",
+      "category": "work_mode",
+      "statement": "16 postings (12%) mention remote work and 15 postings (11%) mention hybrid work; 102 do not state a work mode.",
+      "implication": "Most ads are silent on location expectations, so stating remote or hybrid terms explicitly removes a common reason candidates screen themselves out.",
+      "confidence": "High",
+      "posting_count": 133
+    },
+    {
+      "id": "titles",
+      "category": "titles",
+      "statement": "Adzuna's count of open postings per searched title: Software Engineer 1,264, Software Developer 243, Full Stack Developer 134. Most common exact titles in the analysed postings: Full Stack Developer (5), Mobile Developer (5), Entry Level Software Developer (5), Senior Software Engineer (4), Java full stack Developer (4).",
+      "implication": "Advertising under the strongest single title captures the bulk of search traffic, but the mix of exact titles in the market shows some candidates self-describe as full stack or mobile, so cross-posting may be worth testing.",
+      "confidence": "High",
+      "posting_count": 133
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "title_rationale": "This is the exact role requested and it carries by far the most open postings of the candidates (1,264), so it reaches the widest candidate pool without narrowing or re-levelling the job.",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "low": 129025.0,
+      "median": 155200.0,
+      "high": 174800.0,
+      "sample_size": 36,
+      "basis": "Middle 50% (25th-75th percentile) of pay disclosed in 36 postings; a range counts as its midpoint."
+    },
+    "top_skills": [
+      {
+        "name": "Java",
+        "postings": 20,
+        "share": 0.1504
+      },
+      {
+        "name": "Angular",
+        "postings": 17,
+        "share": 0.1278
+      },
+      {
+        "name": "React",
+        "postings": 17,
+        "share": 0.1278
+      },
+      {
+        "name": "Python",
+        "postings": 12,
+        "share": 0.0902
+      },
+      {
+        "name": ".NET",
+        "postings": 11,
+        "share": 0.0827
+      },
+      {
+        "name": "AWS",
+        "postings": 11,
+        "share": 0.0827
+      },
+      {
+        "name": "REST APIs",
+        "postings": 9,
+        "share": 0.0677
+      },
+      {
+        "name": "Spring Boot",
+        "postings": 9,
+        "share": 0.0677
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Demand spans 1,264 to 1,641 open postings and the analysed ads come from 79 different employers, so the same Java and React profiles are being pursued by multiple hirers at once — plan to compete on pay and turnaround.",
+    "votes_for": 3,
+    "votes_total": 3
+  },
+  "run_notes": {
+    "questions_asked": [
+      "Which engineering discipline do you want? (e.g. software, mechanical, civil, electrical, chemical)",
+      "Any specific specialization or title variant? (e.g. backend engineer, HVAC design engineer, structural engineer)"
+    ],
+    "answers": [
+      {
+        "question": "Which engineering discipline do you want? (e.g. software, mechanical, civil, electrical, chemical)",
+        "answer": "Software engineering"
+      },
+      {
+        "question": "Any specific specialization or title variant? (e.g. backend engineer, HVAC design engineer, structural engineer)",
+        "answer": "No specific specialisation: general software engineering"
+      }
+    ],
+    "plan_review": "Search plan edited by the user before any search: titles ['Software Engineer', 'Software Developer', 'Full Stack Developer'] (planned: ['Software Engineer', 'Software Developer', 'Software Development Engineer', 'Applications Developer']).",
+    "postings_fetched": 150,
+    "duplicates_removed": 17,
+    "postings_analysed": 133,
+    "broaden_attempts": 0,
+    "adzuna_api_calls": 0,
+    "adzuna_cache_hits": 3,
+    "queries": [
+      {
+        "title": "Software Engineer",
+        "where": "Texas",
+        "country": "us",
+        "max_days_old": 30,
+        "returned": 50,
+        "total_available": 1264,
+        "error": null,
+        "api_calls": 0,
+        "cache_hits": 1
+      },
+      {
+        "title": "Software Developer",
+        "where": "Texas",
+        "country": "us",
+        "max_days_old": 30,
+        "returned": 50,
+        "total_available": 243,
+        "error": null,
+        "api_calls": 0,
+        "cache_hits": 1
+      },
+      {
+        "title": "Full Stack Developer",
+        "where": "Texas",
+        "country": "us",
+        "max_days_old": 30,
+        "returned": 50,
+        "total_available": 134,
+        "error": null,
+        "api_calls": 0,
+        "cache_hits": 1
+      }
+    ],
+    "assumptions": [
+      "Request refined from 'Engineer, Texas' to 'Software Engineer, Texas' using the clarification answers.",
+      "Search plan: titles ['Software Engineer', 'Software Developer', 'Software Development Engineer', 'Applications Developer'] in 'Texas' (us), last 30 days, target 150 postings. General software engineering in Texas (US) with no specialisation, so I use the employer-standard title plus its direct synonyms (\"Software Developer\", \"Software Development Engineer\", \"Applications Developer\") that pull from the same candidate pool, searching the whole state over the last 30 days.",
+      "Search plan as run, after the user's edit: titles ['Software Engineer', 'Software Developer', 'Full Stack Developer'] in 'Texas' (us), last 30 days.",
+      "3 Adzuna result page(s) came from the local cache (fetched 2026-12-13); recency is measured from when each page was fetched.",
+      "Skills were extracted from 133 postings in 6 chunks of up to 25, run in parallel (LangGraph Send); no prompt held more than 25 postings.",
+      "Adzuna lists 1,264 to 1,641 matching postings; only the newest were fetched, so pay, skills and employer figures describe a recent sample, and recency describes the sample, not the market.",
+      "Pay figures use only employer-disclosed salaries; a salary range counts as its midpoint.",
+      "94 postings with Adzuna-estimated (not disclosed) salaries were excluded from pay figures.",
+      "3 implausible salary values were excluded as outliers.",
+      "4 model-extracted skills were dropped because they do not appear in the posting text.",
+      "Skills come from Adzuna's description snippets (not full ads), so skill counts are lower bounds.",
+      "Broad terms such as 'AI', 'Automation' or 'Data Analytics' and industry names are not counted as skills.",
+      "The judgement (summary, title, outlook) was drawn 3 times independently; the hiring outlook is the majority label (Competitive 3).",
+      "A second model pass checked each claim in the judgement against FACTS and found none unsupported."
+    ],
+    "warnings": [],
+    "data_source": "Adzuna Jobs API",
+    "model": "deepseek-v4.1-flash",
+    "generated_at": "2026-12-13 11:22 UTC"
+  }
+}

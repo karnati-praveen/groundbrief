@@ -1,0 +1,35 @@
+# Secrets: keys live only in .env (copy .env.example and fill it in)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Run outputs (local). The sample runs are in samples/, with tracking
+# parameters (which carry the Adzuna app id) stripped from their links.
+outputs/
+
+# Adzuna response cache, call counter and saved defaults (local only; the cache
+# holds raw postings whose redirect links carry the account's app id)
+.cache/
+
+# Assessment brief: not part of the repo
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+# Agent framework
+langgraph>=1.0
+langchain-core>=1.0
+langchain-anthropic>=1.9      # default LLM provider (Claude)
+langchain-openai>=1.0        # LLM_PROVIDER=openai or openai_compatible (DeepSeek, gateways)
+
+# Data, HTTP, config
+pydantic>=2.7
+requests>=2.31
+python-dotenv>=1.0
+
+# Demo web app (streamlit run app.py)
+streamlit>=1.46
+
+# Tests
+pytest>=8.0
