@@ -22,6 +22,7 @@ import json
 import logging
 import os
 import re
+import time
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,12 +31,27 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
+_REPLACE_ATTEMPTS = 5
+
+
 def _atomic_write_json(path: Path, data: Any) -> None:
-    """Write to a temp file, then rename: a crash never leaves half a file behind."""
+    """Write to a temp file, then rename: a crash never leaves half a file behind.
+
+    On Windows the rename fails for a moment while a virus scanner or the search
+    indexer has the target open, so it is retried briefly. Without this, a paid
+    Adzuna response could go uncached and the next run would pay for it again.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    for attempt in range(1, _REPLACE_ATTEMPTS + 1):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == _REPLACE_ATTEMPTS:
+                raise
+            time.sleep(0.05 * attempt)
 
 
 def _slug(text: str) -> str:

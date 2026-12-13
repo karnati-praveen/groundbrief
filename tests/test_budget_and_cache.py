@@ -9,6 +9,7 @@ The Adzuna key allows 25 calls in total, so these tests pin down that:
 Every test writes to pytest's tmp_path, never to the real .cache folder.
 """
 
+import os
 from datetime import timedelta
 
 import pytest
@@ -144,6 +145,26 @@ def test_a_damaged_cache_file_is_ignored_and_rewritten(tmp_path):
     result = search(client(session, tracker=CallTracker(max_calls_per_run=4), cache=cache), max_results=50)
     assert result["api_calls"] == 1 and len(result["postings"]) == 20
     assert cache.get(key) is not None                  # replaced by the fresh response
+
+
+def test_a_briefly_locked_cache_file_is_still_written(tmp_path, monkeypatch):
+    """Windows: a virus scanner can hold the file open for a moment, which makes the
+    rename fail. The write is retried, so the paid response is not lost."""
+    real_replace = os.replace
+    refused = []
+
+    def replace_locked_once(src, dst):
+        if not refused:
+            refused.append(dst)
+            raise PermissionError(13, "Access is denied")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr("scout.adzuna_usage.os.replace", replace_locked_once)
+    monkeypatch.setattr("scout.adzuna_usage.time.sleep", lambda seconds: None)
+    cache = ResponseCache(tmp_path)
+    key = ResponseCache.make_key(country="in", title="Data Analyst", where="Bangalore", max_days_old=30, page=1, page_size=50)
+    cache.put(key, {"count": 0, "results": []}, NOW.isoformat())
+    assert refused and cache.get(key) is not None
 
 
 def test_cache_files_never_contain_the_api_keys(tmp_path):
