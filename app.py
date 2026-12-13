@@ -34,7 +34,7 @@ from langgraph.types import Command
 from scout import config
 from scout.adzuna_usage import CallTracker
 from scout.brief import count_range
-from scout.cli import build_agent, run_config, write_outputs
+from scout.cli import build_agent, display_path, run_config, write_outputs
 from scout.config import ConfigError, Settings
 from scout.llm import LLMAuthError
 from scout.memory import DEFAULT_USER, PreferenceStore, load_preferences
@@ -63,7 +63,17 @@ PAUSED_AT = {"clarification": ("clarify", "waiting for answers"), "plan_review":
 
 
 def current_theme() -> dict[str, str]:
-    theme_type = getattr(getattr(st.context, "theme", None), "type", None)
+    """Colours for the cards and charts, matching the theme Streamlit actually draws.
+
+    .streamlit/config.toml fixes the base theme (light), so that wins; the browser's
+    own preference (st.context.theme) is used only when no base theme is configured.
+    Otherwise a computer in dark mode would get dark cards on a light page.
+    """
+    try:
+        configured = st.get_option("theme.base")
+    except Exception:  # noqa: BLE001 - option missing in some Streamlit versions
+        configured = None
+    theme_type = configured or getattr(getattr(st.context, "theme", None), "type", None)
     return THEMES["dark" if theme_type == "dark" else "light"]
 
 
@@ -294,7 +304,7 @@ def render_brief(run: dict[str, Any]) -> None:
     if folder and (Path(folder) / "brief.md").exists():
         st.download_button("Download brief.md", (Path(folder) / "brief.md").read_text(encoding="utf-8"),
                            file_name="brief.md")
-        st.caption(f"Saved in {folder}")
+        st.caption(f"Saved in {display_path(folder)}")
 
 
 # ===========================================================================
@@ -401,7 +411,7 @@ def agent_view() -> None:
             f"Adzuna calls ({usage.quota_left} of {config.ADZUNA_TOTAL_QUOTA} left). Only needed when cache only is off."
         )
         remember = st.checkbox("Remember this currency and pay period as my defaults (long-term memory)")
-        st.caption(f"Both modes call the LLM ({settings.llm_model or 'not configured'}), about 7 requests per run.")
+        st.caption(f"Both modes call the LLM ({settings.llm_model or 'not configured'}), about 10-16 requests per run.")
         submitted = st.form_submit_button("Run the agent", type="primary")
     if submitted:
         if not cache_only and not confirmed:

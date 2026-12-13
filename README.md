@@ -10,11 +10,11 @@ The LLM makes the judgement calls; every number is computed in Python, and every
 ![LangChain](https://img.shields.io/badge/LangChain-1.x-1C3C3C?logo=langchain&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-demo%20app-FF4B4B?logo=streamlit&logoColor=white)
 ![Adzuna](https://img.shields.io/badge/data-Adzuna%20Jobs%20API-6A4CE2)
-![Tests](https://img.shields.io/badge/tests-182%20passing%2C%20offline-2EA44F)
+![Tests](https://img.shields.io/badge/tests-184%20passing%2C%20offline-2EA44F)
 
-<img src="docs/app-saved-brief.jpg" alt="The demo web app showing the sample brief for Data Analyst in Bangalore: outlook badge, headline figures, top skills and top employers charts" width="900">
+<img src="docs/app-saved-brief.jpg" alt="The Groundbrief demo app showing the sample brief for Software Engineer in Texas: outlook badge with 3 of 3 model runs agreeing, headline figures against the open market, top skills and top employers charts" width="900">
 
-<sub>The demo app's <b>Saved brief</b> view (screenshot of an earlier run; the current <a href="#-sample-runs">sample runs</a> are in <code>samples/</code>). It reads a saved run and makes no API calls.</sub>
+<sub>The demo app's <b>Saved brief</b> view of the Engineer, Texas <a href="#-sample-runs">sample run</a>. It reads a saved run and makes no API calls.</sub>
 
 </div>
 
@@ -101,7 +101,7 @@ cp .env.example .env               # then fill in your keys
 ```powershell
 python -m scout --role "Data Analyst" --location "Bangalore"   # a brief in outputs/
 streamlit run app.py                                           # the demo app, http://localhost:8501
-python -m pytest                                               # 182 tests, no keys needed
+python -m pytest                                               # 184 tests, no keys needed
 ```
 
 > [!TIP]
@@ -319,7 +319,7 @@ Adzuna calls as shown in [`samples/README.md`](samples/README.md).
 python -m pytest
 ```
 
-182 tests, no keys or network needed (without Streamlit installed, the 4 web-app tests are skipped). They
+184 tests, no keys or network needed (without Streamlit installed, the 5 web-app tests are skipped). They
 use a scripted LLM and a fake Adzuna API, and write only to temporary folders, never to
 `.cache/`. They cover:
 
@@ -376,7 +376,7 @@ scout/
   cli.py           command line, pause/resume loop, output files; build_agent() is shared with the app
 app.py             demo web app (Streamlit): saved briefs, or a run with the pause as a form
 .streamlit/        app theme and server settings (local only, no usage statistics)
-tests/             182 offline tests with a scripted LLM and a fake Adzuna API
+tests/             184 offline tests with a scripted LLM and a fake Adzuna API
 samples/           the two sample runs (see "Sample runs")
 outputs/           your runs (git-ignored)
 WRITEUP.md         one-page write-up: architecture, human in the loop, failure modes, what's next

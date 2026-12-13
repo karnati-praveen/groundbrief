@@ -117,3 +117,10 @@ def test_clarify_then_plan_review_both_answered_from_files(monkeypatch, tmp_path
     assert brief["role"] == "Software Engineer"
     assert [a["answer"] for a in brief["run_notes"]["answers"]] == ["Software", "All of Texas", "Mid-level"]
     assert brief["run_notes"]["plan_review"] == "Search plan approved by the user without changes."
+
+
+def test_paths_are_shown_relative_to_the_project():
+    from scout import config
+    from scout.cli import display_path
+    assert display_path(config.PROJECT_ROOT / "outputs" / "run-1" / "brief.md") == "outputs/run-1/brief.md"
+    assert "Users" not in display_path(config.SAMPLES_DIR / "engineer-texas")

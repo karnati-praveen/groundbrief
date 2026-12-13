@@ -147,6 +147,16 @@ def collect_plan_decision(payload: dict[str, Any], args: argparse.Namespace) -> 
     return edits or "approve"
 
 
+def display_path(path: Path | str) -> str:
+    """A path to print or show on screen: relative to the project when it is inside it,
+    so output (and screen recordings) never show the user's home folder."""
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(config.PROJECT_ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
 def write_outputs(state: dict[str, Any], out_root: Path) -> Path:
     """Save brief.json, brief.md, plus metrics.json and postings.json so every figure can be traced."""
     request = state["request"]
@@ -286,7 +296,7 @@ def run(argv: list[str] | None = None) -> int:
         print(f"Hiring outlook: {outlook['label']}{agreed} - {outlook['reason']}")
     for warning in brief["run_notes"]["warnings"]:
         print(f"Warning: {warning}")
-    print(f"\nBrief saved to {folder / 'brief.md'} and {folder / 'brief.json'}")
+    print(f"\nBrief saved to {display_path(folder / 'brief.md')} and {display_path(folder / 'brief.json')}")
     print(tracker.summary())
     return 0
 

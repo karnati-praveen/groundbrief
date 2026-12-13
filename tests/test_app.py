@@ -134,3 +134,22 @@ def test_ambiguous_request_pauses_for_answers_then_resumes_to_a_brief(sandbox, m
     assert "Software Engineer · Texas" in text                      # resumed on the same thread, refined role
     assert any("API call(s)" in s.value for s in at.success)        # the Adzuna summary line
     assert list((sandbox / "outputs").glob("*/brief.json"))         # saved like a CLI run
+
+
+def test_card_colours_follow_the_configured_theme_not_the_browser(monkeypatch):
+    """config.toml sets base = "light"; a browser in dark mode must not get dark cards on a light page."""
+    import importlib.util
+    import types
+
+    import streamlit as st
+
+    spec = importlib.util.spec_from_file_location("demo_app", APP)
+    app = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(app)   # defines functions only; the page is drawn by main()
+    dark_browser = types.SimpleNamespace(theme=types.SimpleNamespace(type="dark"))
+    monkeypatch.setattr(st, "context", dark_browser)
+
+    monkeypatch.setattr(st, "get_option", lambda name: "light" if name == "theme.base" else None)
+    assert app.current_theme() == app.THEMES["light"]
+    monkeypatch.setattr(st, "get_option", lambda name: None)      # no base theme configured
+    assert app.current_theme() == app.THEMES["dark"]
